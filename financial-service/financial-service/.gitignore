@@ -31,3 +31,5 @@ build/
 
 ### VS Code ###
 .vscode/
+
+financial-service/financial-service/src/main/resources/application.properties
