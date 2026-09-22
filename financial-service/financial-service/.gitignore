@@ -33,3 +33,4 @@ build/
 .vscode/
 
 financial-service/financial-service/src/main/resources/application.properties
+**/application.properties
