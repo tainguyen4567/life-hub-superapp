@@ -1,12 +1,13 @@
 package com.lifehub.financial_service.controller;
 
 import com.lifehub.financial_service.dto.UserRequestDTO;
-import com.lifehub.financial_service.entity.User;
+import com.lifehub.financial_service.dto.UserResponseDTO;
 import com.lifehub.financial_service.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,21 +23,25 @@ public class UserController {
 
     @PostMapping
     @Operation(summary = "Create a new user")
-    public ResponseEntity<User> createUser(@Valid @RequestBody UserRequestDTO request) {
-        User user = User.builder()
-                .username(request.getUsername())
-                .password(request.getPassword()) 
-                .email(request.getEmail())
-                .phoneNumber(request.getPhoneNumber())
-                .fullName(request.getFullName())
-                .build(); 
+    public ResponseEntity<UserResponseDTO> createUser(
+            @Valid @RequestBody UserRequestDTO request) {
+        UserResponseDTO createdUser = userService.createUser(request);
 
-        return ResponseEntity.ok(userService.createUser(user));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(createdUser);
     }
 
     @GetMapping
     @Operation(summary = "Get all users", description = "Retrieves a list of all existing users")
-    public ResponseEntity<List<User>> getAllUsers() {
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Get user by ID")
+    public ResponseEntity<UserResponseDTO> getUserById(
+            @PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
     }
 }
