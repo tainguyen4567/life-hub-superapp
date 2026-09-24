@@ -1,6 +1,9 @@
 # Node dependencies
 node_modules/
-npm_debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # Java build files
 .gradle/
@@ -8,10 +11,23 @@ build/
 target/
 *.class
 
-# Eviroment variables
+# Environment variables & secrets (prevent pushing any .env files)
 .env
+.env.*
 *.env
+!.env.example
+!.env.*.example
 
-# IDE settings
+# IDE & Editor settings
 .vscode/
 .idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Build outputs
+dist/
+dist-ssr/

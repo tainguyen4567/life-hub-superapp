@@ -32,5 +32,10 @@ build/
 ### VS Code ###
 .vscode/
 
-financial-service/financial-service/src/main/resources/application.properties
+### Application secrets & environment ###
 **/application.properties
+**/application-*.properties
+**/application.yml
+**/application-*.yml
+!**/application.properties.example
+!**/application.yml.example
